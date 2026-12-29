@@ -14,6 +14,22 @@ app.use(express.urlencoded({ extended: false }));
 
 app.use("/", require("./routes/products"));
 
+app.use((req, res) => {
+    res.status(404).render("error", {
+        status: 404,
+        message: "Page not found"
+    });
+});
+
+app.use((err, req, res, next) => {
+    console.error(err);
+
+    res.status(500).render("error", {
+        status: 500,
+        message: "Something went wrong"
+    });
+});
+
 const PORT = process.env.PORT || 3000;
 
 mongoose.connect(process.env.MONGO_URI)
