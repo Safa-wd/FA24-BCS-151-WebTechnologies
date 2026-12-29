@@ -1,86 +1,141 @@
-# Blaugrana Store
 
-Course: Web Technologies  
-Assignment: No. 02 – Static, Responsive Pages  
-Name: Safa  
-Registration No: FA24-BCS-151
+# Blaugrana Store - Web Technologies Lab Final
 
-## 1. Project Overview
+## Student Information
 
-Blaugrana Store is a static e-commerce website inspired by the official FC Barcelona Store. It showcases football jerseys, sportswear, and accessories.
+- Name: Safa
+- Registration Number: FA24-BCS-151
+- Project: Blaugrana Store
 
-The project focuses on creating responsive web pages using HTML, CSS, and Bootstrap.
+## Personalized Values
 
-## 2. Reference Website
+- N = 51
+- P = (51 mod 5) + 8 = 9 products
+- Q = (51 mod 5) + 3 = 4 units per product
+- T = 51 * 100 = Rs. 5100
+- Standard shipping charges = Rs. 200
 
-Name: FC Barcelona Official Store  
-URL: https://store.fcbarcelona.com/en-pk
+## Technologies Used
 
-The design is inspired by its navigation bar, product sections, colors, and product detail layout.
+- Node.js
+- Express.js
+- EJS
+- MongoDB
+- Mongoose
+- Bootstrap
+- Express Session
+- Connect Flash
+- Dotenv
 
-### Reference Screenshot
+## Installation and Execution
 
-![FC Barcelona Store](images/reference-website.png)
-![FC Barcelona Store](images/reference-website3.png)
-![FC Barcelona Store](images/reference-website2.png)
+1. Open the final folder in VS Code.
+2. Run npm install.
+3. Create a .env file using .env.example.
+4. Set PORT, MONGO_URI and SESSION_SECRET.
+5. Make sure MongoDB is running.
+6. Run npm run seed to insert 9 products.
+7. Run npm start to start the server.
+8. Open http://localhost:3000 in the browser.
 
-## 3. Technologies Used
+## Environment Variables
 
-- HTML5
-- CSS3
-- Bootstrap 5.3.3
-- Google Fonts
+PORT=3000
 
-## 4. Website Pages
+MONGO_URI=mongodb://127.0.0.1:27017/blaugrana
 
-### Homepage (index.html)
-- Navigation bar and hero section.
-- Men, Women, Kids, and Accessories sections.
-- Product cards with images, names, and prices.
-- Add to Cart buttons.
-- Footer.
+SESSION_SECRET=your_session_secret
 
-### Product Page (product.html)
-- Large product image, name, and price.
-- Product description.
-- Size selection and quantity selector.
-- Add to Cart button.
+## Routes
 
-### Customize Jersey Page (customize.html)
-- Large jersey preview with product description.
-- Selection of different kits, including Home, Away, and Third kits.
-- Quality options: Stadium and Match.
-- Variant selection: Men, Junior, and Women.
-- Size selection from XS to 3XL.
-- Option to choose a player's name or add a custom name and number.
-- Competition selection (UCL or LaLiga Winners).
-- Quantity selector, subtotal, and Add to Cart button.
+| Method | Route | Purpose |
+|--------|-------|---------|
+| GET | / | Display all products from MongoDB |
+| GET | /products/:id | Display individual product details |
+| GET | /cart | Display cart and calculate totals |
+| POST | /cart/add/:id | Add a product to the session cart |
+| POST | /cart/update/:id | Update product quantity |
+| POST | /cart/remove/:id | Remove a product from the cart |
+| POST | /cart/clear | Remove all products from the cart |
+| GET | /customize.html | Display the original customization page |
 
-## 5. Responsive Design
+## Implemented Features
 
-The website is designed for different screen sizes:
+### Task 1 - Express and EJS
 
-- Mobile: 375px
-- Tablet: 768px
-- Desktop: Larger screens
+Configured Express server, static assets, EJS templates,
+and reusable header and footer partials.
 
-Bootstrap and CSS media queries are used to adjust the layout for different devices.
+### Task 2 - MongoDB
 
-## 6. Project Structure
+Created the Product model with validation and timestamps.
+Implemented database connection and a seed script containing
+9 products.
 
-```text
-assignment-2/
-│
-├── index.html
-├── product.html
-├── customize.html
-├── styles.css
-├── images/
-├── README.md
-└── completion.pdf
-```
+### Task 3 - Dynamic Products
 
-## 7. Note
+Displayed products dynamically using MongoDB queries.
+Implemented product details, stock status, empty product
+messages, and styled error pages.
 
-This is a static front-end website. Shopping cart and purchasing functionality are not implemented.
+### Task 4 - Session Cart
 
+Implemented session-based cart functionality with quantity
+and stock validation, flash messages, and redirects.
+
+### Task 5 - Cart and Shipping
+
+Displayed cart items using a single database query.
+Calculated line totals, subtotal, shipping and grand total.
+Shipping is free when subtotal reaches Rs. 5100.
+
+### Task 6 - Cart Management
+
+Implemented quantity updates, product removal, clear cart,
+and automatic removal of deleted products.
+
+### Task 7 - Custom Middleware
+
+Implemented cart count middleware, flash message handling,
+and a custom request logger displaying HTTP method, URL,
+response status and response time.
+
+## Files Added or Modified
+
+- app.js
+- package.json
+- package-lock.json
+- .gitignore
+- .env.example
+- models/Product.js
+- routes/products.js
+- routes/cart.js
+- seed.js
+- views/index.ejs
+- views/product.ejs
+- views/cart.ejs
+- views/error.ejs
+- views/partials/header.ejs
+- views/partials/footer.ejs
+- public/styles.css
+- public/images/
+- public/customize.html
+- README.md
+
+## AI Assistance
+
+ChatGPT was used for implementation assistance,
+debugging, code explanations and documentation.
+
+## Security
+
+Environment variables are stored in .env.
+The .env file and node_modules are excluded from Git.
+Session cookies use httpOnly, SameSite=Lax and a
+one-hour expiration time.
+
+## Original Design
+
+The original Blaugrana Store design from Assignment 2
+was retained using its existing CSS, Bootstrap, fonts,
+images, header, footer and product card styling.
