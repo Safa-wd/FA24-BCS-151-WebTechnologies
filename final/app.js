@@ -12,7 +12,27 @@ const app = express();
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
+function requestLogger(req, res, next) {
+    const start = Date.now();
+
+    res.on("finish", () => {
+        const time = Date.now() - start;
+
+        console.log(
+            req.method + " " +
+            req.originalUrl + " " +
+            res.statusCode + " " +
+            time + "ms"
+        );
+    });
+
+    next();
+}
+
+app.use(requestLogger);
+
 app.use(express.static(path.join(__dirname, "public")));
+
 app.use(express.urlencoded({ extended: false }));
 
 app.use(session({
@@ -28,9 +48,12 @@ app.use(session({
 
 app.use(flash());
 
-app.use((req, res, next) => {
-    res.locals.cartCount = (req.session.cart || [])
-        .reduce((sum, item) => sum + item.qty, 0);
+function cartMiddleware(req, res, next) {
+    const cart = req.session.cart || [];
+
+    res.locals.cartCount = cart.reduce(
+        (sum, item) => sum + item.qty, 0
+    );
 
     res.locals.flash = {
         success: req.flash("success"),
@@ -38,9 +61,12 @@ app.use((req, res, next) => {
     };
 
     next();
-});
+}
+
+app.use(cartMiddleware);
 
 app.use("/", require("./routes/products"));
+
 app.use("/cart", require("./routes/cart"));
 
 app.use((req, res) => {
