@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -26,55 +27,59 @@
     </section>
 
     <section id="men" class="shop-section px-3 px-md-5 pt-5 pb-4">
+      <h2 class="section-title">Shop Products</h2>
 
-    <h2 class="section-title">Shop Products</h2>
-
-    <% if (products.length === 0) { %>
-
+      <% if (products.length === 0) { %>
         <p>No products available</p>
-
-    <% } else { %>
+      <% } else { %>
 
         <ul class="strip list-unstyled mb-0">
 
-            <% products.forEach(product => { %>
+          <% products.forEach(product => { %>
 
-                <li class="item">
+            <li class="item">
 
-                    <a href="/products/<%= product._id %>" class="media">
-                        <img src="<%= product.image %>" alt="<%= product.name %>">
-                    </a>
+              <a href="/products/<%= product._id %>" class="media">
+                <img src="<%= product.image %>" alt="<%= product.name %>">
+              </a>
 
-                    <p class="coll"><%= product.category %></p>
+              <p class="coll"><%= product.category %></p>
 
-                    <h3 class="item-name">
-                        <a href="/products/<%= product._id %>">
-                            <%= product.name %>
-                        </a>
-                    </h3>
+              <h3 class="item-name">
+                <a href="/products/<%= product._id %>">
+                  <%= product.name %>
+                </a>
+              </h3>
 
-                    <p class="item-price">
-                        Rs. <%= product.price.toFixed(2) %>
-                    </p>
+              <p class="item-price">
+                Rs. <%= product.price.toFixed(2) %>
+              </p>
 
-                    <button type="button" class="btn btn-yellow btn-sm">
-                        Add to Cart
-                    </button>
+              <form action="/cart/add/<%= product._id %>" method="POST">
+                <input type="hidden" name="qty" value="1">
+                <input type="hidden" name="source" value="home">
 
-                </li>
+                <button type="submit" class="btn btn-yellow btn-sm">
+                  Add to Cart
+                </button>
+              </form>
 
-            <% }); %>
+            </li>
+
+          <% }); %>
 
         </ul>
 
-    <% } %>
+      <% } %>
 
-</section>
-<section class="promo mx-3 mx-md-5 mb-5">
+    </section>
+
+    <section class="promo mx-3 mx-md-5 mb-5">
       <header>
         <h2>CUSTOMIZE YOUR JERSEY</h2>
         <p class="promo-sub">HOME 26/27</p>
       </header>
+
       <ul class="thumbs list-unstyled mb-0">
         <li><img src="/images/kit-1.png" alt="Home kit"></li>
         <li><img src="/images/kit-2.png" alt="Away kit"></li>
@@ -82,16 +87,17 @@
         <li><img src="/images/kit-4.png" alt="Away long-sleeve kit"></li>
         <li><img src="/images/kit-5.png" alt="Third kit"></li>
       </ul>
+
       <footer class="text-md-end">
         <p class="promo-price">Rs. 18,500</p>
         <a href="/customize.html" class="btn btn-yellow">Customize</a>
       </footer>
     </section>
+
   </main>
 
   <%- include("partials/footer") %>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
-
-

@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -9,58 +10,129 @@
   <link href="/styles.css" rel="stylesheet">
 </head>
 <body>
+
   <%- include("partials/header") %>
 
   <main class="px-3 px-md-5 py-4">
+
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a><span>/</span><a href="/#men">Men</a><span>/</span><span><%= product.name %></span>
+      <a href="/">Home</a>
+      <span>/</span>
+      <a href="/#men"><%= product.category %></a>
+      <span>/</span>
+      <span><%= product.name %></span>
     </nav>
 
     <article class="row g-4 g-lg-5">
+
       <figure class="col-12 col-lg-6 mb-0">
         <img src="<%= product.image %>" class="pd-img" alt="<%= product.name %>">
       </figure>
 
-      <form class="col-12 col-lg-6" action="#" method="post">
+      <form class="col-12 col-lg-6"
+            action="/cart/add/<%= product._id %>"
+            method="POST">
+
+        <input type="hidden" name="source" value="product">
+
         <p class="pd-collection"><%= product.category %></p>
+
         <header class="d-flex justify-content-between align-items-start gap-3">
           <h1 class="pd-title"><%= product.name %></h1>
-          <span class="pd-price">Rs. <%= product.price.toFixed(2) %></span>
+          <span class="pd-price">
+            Rs. <%= product.price.toFixed(2) %>
+          </span>
         </header>
 
         <fieldset class="d-flex flex-wrap gap-2 mt-4 mb-4">
-          <legend class="opt-head"><span class="opt-label">Size</span><button type="button" class="size-guide"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></svg> Size guide</button></legend>
-        <input type="radio" class="btn-check" name="size" id="size-0"><label class="size-opt" for="size-0">XS</label>
-        <input type="radio" class="btn-check" name="size" id="size-1"><label class="size-opt" for="size-1">S</label>
-        <input type="radio" class="btn-check" name="size" id="size-2"><label class="size-opt" for="size-2">M</label>
-        <input type="radio" class="btn-check" name="size" id="size-3"><label class="size-opt" for="size-3">L</label>
-        <input type="radio" class="btn-check" name="size" id="size-4"><label class="size-opt" for="size-4">XL</label>
-        <input type="radio" class="btn-check" name="size" id="size-5" disabled><label class="size-opt" for="size-5">2XL</label>
-        <input type="radio" class="btn-check" name="size" id="size-6"><label class="size-opt" for="size-6">3XL</label>
+
+          <legend class="opt-head">
+            <span class="opt-label">Size</span>
+            <button type="button" class="size-guide">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="8" width="20" height="8" rx="1.5"/>
+                <path d="M6 8v3M10 8v4M14 8v3M18 8v4"/>
+              </svg>
+              Size guide
+            </button>
+          </legend>
+
+          <input type="radio" class="btn-check" name="size" id="size-0">
+          <label class="size-opt" for="size-0">XS</label>
+
+          <input type="radio" class="btn-check" name="size" id="size-1">
+          <label class="size-opt" for="size-1">S</label>
+
+          <input type="radio" class="btn-check" name="size" id="size-2">
+          <label class="size-opt" for="size-2">M</label>
+
+          <input type="radio" class="btn-check" name="size" id="size-3">
+          <label class="size-opt" for="size-3">L</label>
+
+          <input type="radio" class="btn-check" name="size" id="size-4">
+          <label class="size-opt" for="size-4">XL</label>
+
+          <input type="radio" class="btn-check" name="size" id="size-5" disabled>
+          <label class="size-opt" for="size-5">2XL</label>
+
+          <input type="radio" class="btn-check" name="size" id="size-6">
+          <label class="size-opt" for="size-6">3XL</label>
+
         </fieldset>
 
         <div class="row g-3 align-items-end mb-3">
-          <p class="col-4 mb-0"><label for="qty" class="opt-label">Quantity</label><input id="qty" name="qty" type="number" class="form-control qty-input" value="1" min="1" max="10"></p>
-          <p class="col-8 d-flex justify-content-between align-items-end subtotal mb-0"><span>Subtotal</span><span>Rs. <%= product.price.toFixed(2) %></span></p>
-        </div>
-        <button type="submit" class="btn btn-yellow btn-cart w-100"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> ADD TO CART</button>
 
-        <p class="fw-bold"><%= product.stock > 0 ? "In stock" : "Out of stock" %></p><section class="pd-more">
+          <p class="col-4 mb-0">
+            <label for="qty" class="opt-label">Quantity</label>
+            <input id="qty" name="qty" type="number"
+                   class="form-control qty-input"
+                   value="1" min="1" max="4" required>
+          </p>
+
+          <p class="col-8 d-flex justify-content-between align-items-end subtotal mb-0">
+            <span>Unit price</span>
+            <span>Rs. <%= product.price.toFixed(2) %></span>
+          </p>
+
+        </div>
+
+        <button type="submit" class="btn btn-yellow btn-cart w-100">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 8h12l1 12H5L6 8z"/>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+          </svg>
+          ADD TO CART
+        </button>
+
+        <p class="fw-bold mt-3">
+          <%= product.stock > 0 ? "In stock" : "Out of stock" %>
+        </p>
+
+        <p>Available stock: <%= product.stock %></p>
+        <p>Maximum 4 units per product.</p>
+
+        <section class="pd-more">
+
           <details class="pd-details" open>
             <summary>Product description</summary>
             <p><%= product.description %></p>
           </details>
+
           <details class="pd-details">
             <summary>Delivery &amp; returns</summary>
             <p>Standard delivery in 5-7 working days. Unworn items can be returned within 14 days.</p>
           </details>
+
         </section>
+
       </form>
+
     </article>
+
   </main>
 
   <%- include("partials/footer") %>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
-
