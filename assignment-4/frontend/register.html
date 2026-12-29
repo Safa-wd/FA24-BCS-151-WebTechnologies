@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create Account | Blaugrana Store</title>
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header id="site-header"></header>
+    <main class="container py-5">
+        <div class="cart-panel p-4 mx-auto" style="max-width: 480px">
+            <h1 class="section-title mb-4">Create Account</h1>
+            <form id="auth-form" data-mode="register">
+                <label class="form-label" for="auth-name">Full name</label>
+                <input id="auth-name" name="name" class="form-control mb-3" required>
+                <label for="auth-email" class="form-label">Email</label>
+                <input id="auth-email" name="email" type="email" class="form-control mb-3" required>
+                <label for="auth-password" class="form-label">Password</label>
+                <input id="auth-password" name="password" type="password" class="form-control mb-3" required minlength="8">
+                <button class="btn btn-yellow w-100">Create Account</button>
+                <p id="auth-message" class="mt-3 text-danger" role="status"></p>
+                <a id="other-page" href="login.html">Already registered? Log in</a>
+            </form>
+            <section id="account" hidden>
+                <p id="welcome"></p>
+                <button id="logout" class="btn btn-navy">Log out</button>
+            </section>
+        </div>
+    </main>
+    <footer id="site-footer" class="p-4"></footer>
+    <script src="vendor/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

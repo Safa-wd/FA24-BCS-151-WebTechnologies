@@ -1,0 +1,249 @@
+[
+    {
+        "id": 1,
+        "group": "men",
+        "category": "jerseys",
+        "name": "Men's home jersey 26/27",
+        "price": 18500,
+        "image": "men-1.png",
+        "label": "New typography",
+        "available": true
+    },
+    {
+        "id": 2,
+        "group": "men",
+        "category": "jerseys",
+        "name": "Men's away jersey 26/27",
+        "price": 18500,
+        "image": "men-2.png",
+        "label": "New typography",
+        "available": true
+    },
+    {
+        "id": 3,
+        "group": "men",
+        "category": "jerseys",
+        "name": "Men's third jersey 26/27",
+        "price": 18500,
+        "image": "men-3.jpg",
+        "label": "New typography",
+        "available": true
+    },
+    {
+        "id": 4,
+        "group": "men",
+        "category": "jerseys",
+        "name": "Men's home long-sleeve jersey",
+        "price": 6200,
+        "image": "men-4.jpg",
+        "label": "New typography",
+        "available": false
+    },
+    {
+        "id": 5,
+        "group": "men",
+        "category": "jerseys",
+        "name": "Men's away long-sleeve jersey",
+        "price": 6200,
+        "image": "men-5.jpg",
+        "label": "New typography",
+        "available": false
+    },
+    {
+        "id": 6,
+        "group": "men",
+        "category": "training",
+        "name": "Men's training t-shirt",
+        "price": 4800,
+        "image": "men-6.jpg",
+        "available": false
+    },
+    {
+        "id": 7,
+        "group": "men",
+        "category": "training",
+        "name": "Men's training shorts",
+        "price": 4200,
+        "image": "men-7.jpg",
+        "available": false
+    },
+    {
+        "id": 8,
+        "group": "men",
+        "category": "apparel",
+        "name": "Men's 1899 hoodie",
+        "price": 9800,
+        "image": "men-8.jpg",
+        "available": false
+    },
+    {
+        "id": 9,
+        "group": "kids",
+        "category": "jerseys",
+        "name": "Junior's home jersey 26/27",
+        "price": 5900,
+        "image": "kids-1.jpg",
+        "label": "New typography",
+        "available": false
+    },
+    {
+        "id": 10,
+        "group": "kids",
+        "category": "jerseys",
+        "name": "Junior away jersey 26/27",
+        "price": 5900,
+        "image": "kids-2.jpg",
+        "label": "New typography",
+        "available": false
+    },
+    {
+        "id": 11,
+        "group": "kids",
+        "category": "jerseys",
+        "name": "Junior third jersey 26/27",
+        "price": 5900,
+        "image": "kids-3.jpg",
+        "label": "New typography",
+        "available": false
+    },
+    {
+        "id": 12,
+        "group": "kids",
+        "category": "training",
+        "name": "Junior training shorts",
+        "price": 4200,
+        "image": "kids-4.jpg",
+        "available": false
+    },
+    {
+        "id": 13,
+        "group": "kids",
+        "category": "training",
+        "name": "Junior training top",
+        "price": 4500,
+        "image": "kids-5.jpg",
+        "available": false
+    },
+    {
+        "id": 14,
+        "group": "kids",
+        "category": "apparel",
+        "name": "Junior hoodie",
+        "price": 7200,
+        "image": "kids-6.jpg",
+        "available": false
+    },
+    {
+        "id": 15,
+        "group": "kids",
+        "category": "jerseys",
+        "name": "Baby's home kit 26/27",
+        "price": 8900,
+        "image": "kids-7.jpg",
+        "label": "Exclusive",
+        "available": false
+    },
+    {
+        "id": 16,
+        "group": "kids",
+        "category": "jerseys",
+        "name": "Baby's away kit 26/27",
+        "price": 8900,
+        "image": "kids-8.jpg",
+        "label": "Exclusive",
+        "available": false
+    },
+    {
+        "id": 17,
+        "group": "women",
+        "category": "jerseys",
+        "name": "Women's home jersey 26/27",
+        "price": 17500,
+        "image": "women-1.jpg",
+        "label": "New typography",
+        "available": false
+    },
+    {
+        "id": 18,
+        "group": "women",
+        "category": "jerseys",
+        "name": "Women's away jersey 26/27",
+        "price": 17500,
+        "image": "women-2.jpg",
+        "label": "New typography",
+        "available": false
+    },
+    {
+        "id": 19,
+        "group": "women",
+        "category": "jerseys",
+        "name": "Women's third jersey 26/27",
+        "price": 17500,
+        "image": "women-3.jpg",
+        "label": "New typography",
+        "available": false
+    },
+    {
+        "id": 20,
+        "group": "women",
+        "category": "training",
+        "name": "Women's training top",
+        "price": 4800,
+        "image": "women-4.jpg",
+        "available": false
+    },
+    {
+        "id": 21,
+        "group": "women",
+        "category": "training",
+        "name": "Women's training shorts",
+        "price": 4200,
+        "image": "women-5.jpg",
+        "available": false
+    },
+    {
+        "id": 22,
+        "group": "women",
+        "category": "apparel",
+        "name": "Women's hoodie",
+        "price": 9500,
+        "image": "women-6.jpg",
+        "available": false
+    },
+    {
+        "id": 23,
+        "group": "women",
+        "category": "apparel",
+        "name": "Women's t-shirt",
+        "price": 5400,
+        "image": "women-7.jpg",
+        "available": false
+    },
+    {
+        "id": 24,
+        "group": "women",
+        "category": "apparel",
+        "name": "Women's zip jacket",
+        "price": 12500,
+        "image": "women-8.jpg",
+        "available": false
+    },
+    {
+        "id": 25,
+        "group": "accessories",
+        "category": "accessories",
+        "name": "Club scarf",
+        "price": 3200,
+        "image": "p7.svg",
+        "available": false
+    },
+    {
+        "id": 26,
+        "group": "accessories",
+        "category": "accessories",
+        "name": "Club cap",
+        "price": 3900,
+        "image": "p8.svg",
+        "available": false
+    }
+]

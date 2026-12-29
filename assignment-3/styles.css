@@ -1,0 +1,43 @@
+@font-face {
+    font-family: Barlow;
+    src: url("vendor/fonts/barlow-400.woff2");
+}
+@font-face {
+    font-family: Heading;
+    src: url("vendor/fonts/barlow-condensed-700.woff2");
+}
+body { color: #15153a; font-family: Barlow, Arial, sans-serif; }
+h1, h2, h3, .brand, .price { font-family: Heading, Arial, sans-serif; }
+.brand { color: #15153a; font-size: 1.3rem; letter-spacing: .08em; }
+#site-header { border-bottom: 3px solid #a50044; }
+.btn-yellow { background: #fdc52f; color: #15153a; font-weight: bold; }
+.btn-yellow:hover { background: #e6af18; color: #15153a; }
+.btn-navy { background: #15153a; color: white; }
+.btn-navy:hover { background: #a50044; color: white; }
+.hero { position: relative; background: #15153a; }
+.hero img { width: 100%; height: min(72vh, 650px); object-fit: cover; opacity: .55; }
+.hero-copy { position: absolute; bottom: 8%; width: 100%; color: white; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3rem); }
+.hero-buttons { max-width: 550px; }
+.section-title { text-transform: uppercase; }
+.section-title::after {
+    content: ""; display: block; width: 75px; height: 4px;
+    background: linear-gradient(90deg, #004d98 50%, #a50044 50%);
+}
+.product-image {
+    width: 100%; aspect-ratio: 3/4; object-fit: cover;
+    background: #efefef; border-radius: 8px; display: block;
+}
+.product-name { min-height: 2.5em; font-weight: bold; }
+.price { font-size: 1.35rem; }
+.collection { color: #656579; font-size: .75rem; text-transform: uppercase; }
+#product-detail img.product-image { height: auto; aspect-ratio: auto; }
+.cart-panel { border: 1px solid #dedee5; border-radius: 10px; }
+.cart-photo { width: 75px; height: 90px; object-fit: cover; background: #efefef; }
+footer { color: white; background: #15153a; }
+footer a { color: white; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+@media (max-width: 576px) {
+    .hero img { height: 360px; }
+    .brand { font-size: 1rem; }
+}
