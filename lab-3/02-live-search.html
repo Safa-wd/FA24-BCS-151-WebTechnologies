@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Search Products | Blaugrana Store</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; color: #15153a; background: #efefef; }
+        header { background: #15153a; color: white; padding: 20px; border-bottom: 5px solid #a50044; font-weight: bold; }
+        main { max-width: 540px; margin: 40px auto; padding: 24px; background: white; border-radius: 8px; }
+        h1 { font-size: 24px; margin: 0 0 24px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; }
+        input { width: 100%; padding: 12px; font: inherit; border: 1px solid #15153a; border-radius: 5px; }
+        input:focus { outline: 2px solid #004d98; }
+        @media (max-width: 580px) { main { margin: 20px 12px; } }
+        ul { list-style: none; padding: 0; margin: 16px 0 0; }
+        li { padding: 12px 4px; border-bottom: 1px solid #efefef; }
+    </style>
+</head>
+<body>
+    <header>Blaugrana Store</header>
+    <main>
+        <h1>Search Products</h1>
+        <label for="search">Product name</label>
+        <input id="search" type="search" placeholder="Search products">
+        <ul id="products" aria-live="polite"></ul>
+    </main>
+
+    <script>
+        const products = [
+            "Men's home jersey 26/27",
+            "Men's away jersey 26/27",
+            "Men's training t-shirt",
+            "Men's 1899 hoodie",
+            "Junior's home jersey 26/27",
+            "Junior training shorts",
+            "Junior hoodie",
+            "Women's home jersey 26/27",
+            "Women's training top",
+            "Women's hoodie"
+        ];
+        const search = document.getElementById("search");
+        const list = document.getElementById("products");
+
+        function showProducts() {
+            const keyword = search.value.toLowerCase().trim();
+            const matches = products.filter(function (name) {
+                return name.toLowerCase().includes(keyword);
+            });
+
+            list.innerHTML = matches.map(function (name) {
+                return "<li>" + name + "</li>";
+            }).join("");
+
+            if (matches.length === 0) {
+                list.innerHTML = "<li>No products found</li>";
+            }
+        }
+
+        search.addEventListener("input", showProducts);
+        showProducts();
+    </script>
+</body>
+</html>

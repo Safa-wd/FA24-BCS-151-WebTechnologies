@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Email Validation | Blaugrana Store</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; color: #15153a; background: #efefef; }
+        header { background: #15153a; color: white; padding: 20px; border-bottom: 5px solid #a50044; font-weight: bold; }
+        main { max-width: 540px; margin: 40px auto; padding: 24px; background: white; border-radius: 8px; }
+        h1 { font-size: 24px; margin: 0 0 24px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; }
+        input { width: 100%; padding: 12px; font: inherit; border: 1px solid #15153a; border-radius: 5px; }
+        input:focus { outline: 2px solid #004d98; }
+        @media (max-width: 580px) { main { margin: 20px 12px; } }
+        #message { font-weight: bold; min-height: 20px; }
+    </style>
+</head>
+<body>
+    <header>Blaugrana Store</header>
+    <main>
+        <h1>Email Validation</h1>
+        <label for="email">Email address</label>
+        <input id="email" type="email" placeholder="Enter your email" aria-describedby="message">
+        <p id="message" aria-live="polite"></p>
+    </main>
+
+    <script>
+        const email = document.getElementById("email");
+        const message = document.getElementById("message");
+        const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        email.addEventListener("input", function () {
+            if (pattern.test(email.value.trim())) {
+                message.textContent = "✓ Valid email address";
+                message.style.color = "green";
+            } else {
+                message.textContent = "Invalid email address";
+                message.style.color = "red";
+            }
+        });
+    </script>
+</body>
+</html>
